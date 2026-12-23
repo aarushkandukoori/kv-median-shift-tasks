@@ -1,0 +1,14 @@
+{
+ "per_channel vs released": 0.0,
+ "per_token vs released": 0.0,
+ "round trip rht seed 0, block None": 5.7220458984375e-06,
+ "round trip rht seed 0, block 128": 2.1457672119140625e-06,
+ "round trip gha, block None": 7.867813110351562e-06,
+ "round trip gha, block 128": 2.1457672119140625e-06,
+ "key shift invariance direct (max diff / max |k|)": 4.944105853610381e-07,
+ "key shift invariance K+V gha (max diff / max |k|)": 1.8694900063565e-05,
+ "cache path logits max diff": 0.0,
+ "cache path argmax agreement": 1.0,
+ "gsm8k cache path: same first 64 tokens": true,
+ "gsm8k prompt tokens (question 0)": 896
+}

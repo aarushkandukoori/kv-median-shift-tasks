@@ -1,0 +1,203 @@
+{
+ "ppl": {
+  "windows": 128,
+  "scored_tokens": 32640,
+  "bf16": 18.722,
+  "direct": 22.573,
+  "direct, first token exact": 21.824,
+  "shift + direct": 45.366,
+  "shift + direct, first token exact": 21.668,
+  "rht": {
+   "mean": 21.692,
+   "std": 0.081,
+   "seeds": [
+    21.699,
+    21.77,
+    21.608
+   ]
+  },
+  "rht, first token exact": {
+   "mean": 21.435,
+   "std": 0.023,
+   "seeds": [
+    21.461,
+    21.428,
+    21.415
+   ]
+  },
+  "shift + rht": {
+   "mean": 24.279,
+   "std": 0.404,
+   "seeds": [
+    24.694,
+    23.888,
+    24.256
+   ]
+  },
+  "shift + rht, first token exact": {
+   "mean": 21.379,
+   "std": 0.038,
+   "seeds": [
+    21.42,
+    21.345,
+    21.373
+   ]
+  },
+  "gha": 21.566,
+  "gha, first token exact": 21.459,
+  "shift + gha": 25.124,
+  "shift + gha, first token exact": 21.413,
+  "K+V rht": {
+   "mean": 1612.32,
+   "std": 498.033,
+   "seeds": [
+    1296.702,
+    2186.453,
+    1353.804
+   ]
+  },
+  "K+V gha": 2374.755
+ },
+ "ppl paired": {
+  "gha vs rht seed 0": {
+   "mean diff in log ppl": -0.0062,
+   "windows where first is lower": 68,
+   "of": 128
+  },
+  "gha vs direct": {
+   "mean diff in log ppl": -0.0456,
+   "windows where first is lower": 107,
+   "of": 128
+  },
+  "shift + gha vs gha": {
+   "mean diff in log ppl": 0.1527,
+   "windows where first is lower": 0,
+   "of": 128
+  },
+  "shift + direct vs direct": {
+   "mean diff in log ppl": 0.698,
+   "windows where first is lower": 0,
+   "of": 128
+  },
+  "gha, first token exact vs gha": {
+   "mean diff in log ppl": -0.0049,
+   "windows where first is lower": 82,
+   "of": 128
+  },
+  "shift + gha, first token exact vs gha, first token exact": {
+   "mean diff in log ppl": -0.0022,
+   "windows where first is lower": 69,
+   "of": 128
+  },
+  "shift + gha, first token exact vs gha": {
+   "mean diff in log ppl": -0.0071,
+   "windows where first is lower": 82,
+   "of": 128
+  },
+  "shift + rht seed 0, first token exact vs rht seed 0, first token exact": {
+   "mean diff in log ppl": -0.0019,
+   "windows where first is lower": 65,
+   "of": 128
+  },
+  "shift + direct, first token exact vs direct, first token exact": {
+   "mean diff in log ppl": -0.0072,
+   "windows where first is lower": 77,
+   "of": 128
+  }
+ },
+ "gsm8k": {
+  "questions": 60,
+  "bf16": {
+   "correct": 25,
+   "accuracy": 0.4167,
+   "hit 256-token cap": 3
+  },
+  "direct": {
+   "correct": 6,
+   "accuracy": 0.1,
+   "hit 256-token cap": 2
+  },
+  "shift + direct": {
+   "correct": 5,
+   "accuracy": 0.0833,
+   "hit 256-token cap": 14
+  },
+  "rht seed 0": {
+   "correct": 11,
+   "accuracy": 0.1833,
+   "hit 256-token cap": 2
+  },
+  "shift + rht seed 0": {
+   "correct": 11,
+   "accuracy": 0.1833,
+   "hit 256-token cap": 3
+  },
+  "gha": {
+   "correct": 16,
+   "accuracy": 0.2667,
+   "hit 256-token cap": 1
+  },
+  "shift + gha": {
+   "correct": 14,
+   "accuracy": 0.2333,
+   "hit 256-token cap": 1
+  },
+  "gha, first token exact": {
+   "correct": 15,
+   "accuracy": 0.25,
+   "hit 256-token cap": 0
+  },
+  "shift + gha, first token exact": {
+   "correct": 17,
+   "accuracy": 0.2833,
+   "hit 256-token cap": 0
+  },
+  "paired": {
+   "gha vs rht seed 0": {
+    "only first right": 7,
+    "only second right": 2,
+    "sign test p": 0.1797
+   },
+   "gha vs direct": {
+    "only first right": 12,
+    "only second right": 2,
+    "sign test p": 0.0129
+   },
+   "shift + gha vs gha": {
+    "only first right": 5,
+    "only second right": 7,
+    "sign test p": 0.7744
+   },
+   "shift + rht seed 0 vs rht seed 0": {
+    "only first right": 6,
+    "only second right": 6,
+    "sign test p": 1.0
+   },
+   "shift + direct vs direct": {
+    "only first right": 4,
+    "only second right": 5,
+    "sign test p": 1.0
+   },
+   "gha, first token exact vs gha": {
+    "only first right": 4,
+    "only second right": 5,
+    "sign test p": 1.0
+   },
+   "shift + gha, first token exact vs gha, first token exact": {
+    "only first right": 7,
+    "only second right": 5,
+    "sign test p": 0.7744
+   },
+   "shift + gha, first token exact vs gha": {
+    "only first right": 6,
+    "only second right": 5,
+    "sign test p": 1.0
+   },
+   "bf16 vs gha": {
+    "only first right": 11,
+    "only second right": 2,
+    "sign test p": 0.0225
+   }
+  }
+ }
+}

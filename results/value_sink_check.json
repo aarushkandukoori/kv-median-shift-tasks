@@ -1,0 +1,12 @@
+{
+ "first token value norm / median token value norm": 0.3021,
+ "attention on the first token (share of context attention)": 0.6196,
+ "direct: first token value error / median token value norm": 0.2696,
+ "direct: other tokens, mean value error / median token value norm": 0.5908,
+ "shift + direct: first token value error / median token value norm": 0.4949,
+ "shift + direct: other tokens, mean value error / median token value norm": 0.5401,
+ "gha: first token value error / median token value norm": 0.1444,
+ "gha: other tokens, mean value error / median token value norm": 0.4991,
+ "shift + gha: first token value error / median token value norm": 0.1998,
+ "shift + gha: other tokens, mean value error / median token value norm": 0.4835
+}

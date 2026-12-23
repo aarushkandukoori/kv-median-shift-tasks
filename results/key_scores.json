@@ -1,0 +1,18 @@
+{
+ "direct": {
+  "score error rms / score std (mean over layers)": 0.2184,
+  "max |score error| (max over layers)": 12.03
+ },
+ "rht PL": {
+  "score error rms / score std (mean over layers)": 0.2941,
+  "max |score error| (max over layers)": 33.04
+ },
+ "gha PL": {
+  "score error rms / score std (mean over layers)": 0.2947,
+  "max |score error| (max over layers)": 35.25
+ },
+ "rht PH": {
+  "score error rms / score std (mean over layers)": 0.2915,
+  "max |score error| (max over layers)": 41.62
+ }
+}

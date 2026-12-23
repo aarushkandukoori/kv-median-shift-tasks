@@ -1,0 +1,31 @@
+{
+ "key norm ratio, largest head / smallest head (median over layers)": 1.42,
+ "direct: per-head key rel err, median / max over (layer, head)": [
+  0.0526,
+  0.1849
+ ],
+ "rht PL both: per-head key rel err, median / max over (layer, head)": [
+  0.063,
+  0.2418
+ ],
+ "rht PH both: per-head key rel err, median / max over (layer, head)": [
+  0.0508,
+  0.1762
+ ],
+ "ppl direct": [
+  8.097,
+  21.285
+ ],
+ "ppl rht PL both": [
+  3344.059,
+  609.812
+ ],
+ "ppl rht PH keys, PL values": [
+  59.976,
+  168.626
+ ],
+ "ppl rht PH both": [
+  68.183,
+  145.812
+ ]
+}
