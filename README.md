@@ -33,8 +33,8 @@ WikiText-2 perplexity, bf16 without quantization 18.72.
   helps only a little.
 - GSM8K, first 60 questions, correct answers - bf16 25, direct 6, RHT 11, GHA 16; the shift moves no method by more
   than 2 answers (`results/summary.json`).
-- Keys - any Hadamard on the keys (per layer or per head) breaks this model at 2 bits, with perplexity in the hundreds
-  or thousands, although the key MSE is about the same as direct. The released `kv_quant.py` gives the same
+- Keys - any Hadamard on the keys (per layer or per head) breaks this model at 2 bits, with perplexity in the tens to
+  thousands, although the key MSE is about the same as direct. The released `kv_quant.py` gives the same
   (`results/check_release.json`, `results/key_ph_check.json`, `results/key_scores.json`).
 
 ![perplexity](results/fig_ppl.png)
