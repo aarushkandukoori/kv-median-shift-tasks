@@ -52,9 +52,10 @@ late-window average for every query and measures the drift again.
   script (same logits as the stock model up to bf16 rounding; 97.7% of top-1 tokens agree on a check window).
   Drift per band = |median key of the band - median key of positions 256 to 511| / |the latter|, keys of all KV
   heads flattened, mean over layers 1 to 27. Split-half noise floor 0.056.
-- Result - holding the share changes the drift very little: at positions 4 to 127 it keeps 84% to 101% of its size
+- Result - at positions 4 to 127, holding the share changes the drift little: it keeps 84% to 101% of its size
   (`results/key_drift_summary.json`), while perplexity on these windows goes from 26.2 to 44.1, so the change does
-  reach the model's output. The sink share is not what drives the drift in this pilot.
+  reach the model's output. The sink share explains little of the drift there in this pilot. Position 1 is the
+  exception: with the share held, its drift grows from 0.48 to 1.25.
 - Side number - with 2-bit per-channel keys (groups of 128 tokens), the first group has a relative key error of
   6.68% against 5.55% for later groups. This pilot does not separate the first token from the drift there.
 
