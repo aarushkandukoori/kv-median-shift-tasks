@@ -1,0 +1,176 @@
+{
+ "note": "layers 1-27 (layer 0 keys come straight from token embeddings, so they carry no context)",
+ "normal": {
+  "0-1": {
+   "cos_mean": 0.2309,
+   "cos_min": -0.2275,
+   "cos_min_layer": 5,
+   "dist_mean": 1.2964
+  },
+  "1-2": {
+   "cos_mean": 0.8866,
+   "cos_min": 0.7046,
+   "cos_min_layer": 16,
+   "dist_mean": 0.4765
+  },
+  "2-4": {
+   "cos_mean": 0.9097,
+   "cos_min": 0.7966,
+   "cos_min_layer": 16,
+   "dist_mean": 0.4082
+  },
+  "4-8": {
+   "cos_mean": 0.9275,
+   "cos_min": 0.8381,
+   "cos_min_layer": 26,
+   "dist_mean": 0.36
+  },
+  "8-16": {
+   "cos_mean": 0.9451,
+   "cos_min": 0.8706,
+   "cos_min_layer": 26,
+   "dist_mean": 0.3122
+  },
+  "16-32": {
+   "cos_mean": 0.9601,
+   "cos_min": 0.9074,
+   "cos_min_layer": 26,
+   "dist_mean": 0.263
+  },
+  "32-64": {
+   "cos_mean": 0.9748,
+   "cos_min": 0.9357,
+   "cos_min_layer": 26,
+   "dist_mean": 0.2082
+  },
+  "64-128": {
+   "cos_mean": 0.9866,
+   "cos_min": 0.9629,
+   "cos_min_layer": 26,
+   "dist_mean": 0.1506
+  },
+  "128-256": {
+   "cos_mean": 0.9967,
+   "cos_min": 0.9919,
+   "cos_min_layer": 26,
+   "dist_mean": 0.0735
+  }
+ },
+ "sink_held": {
+  "0-1": {
+   "cos_mean": 0.2745,
+   "cos_min": -0.2329,
+   "cos_min_layer": 5,
+   "dist_mean": 1.2484
+  },
+  "1-2": {
+   "cos_mean": 0.2745,
+   "cos_min": -0.2346,
+   "cos_min_layer": 5,
+   "dist_mean": 1.2481
+  },
+  "2-4": {
+   "cos_mean": 0.8983,
+   "cos_min": 0.7484,
+   "cos_min_layer": 16,
+   "dist_mean": 0.4405
+  },
+  "4-8": {
+   "cos_mean": 0.9259,
+   "cos_min": 0.8354,
+   "cos_min_layer": 26,
+   "dist_mean": 0.3644
+  },
+  "8-16": {
+   "cos_mean": 0.9462,
+   "cos_min": 0.8729,
+   "cos_min_layer": 26,
+   "dist_mean": 0.3066
+  },
+  "16-32": {
+   "cos_mean": 0.9656,
+   "cos_min": 0.9214,
+   "cos_min_layer": 25,
+   "dist_mean": 0.2418
+  },
+  "32-64": {
+   "cos_mean": 0.979,
+   "cos_min": 0.9457,
+   "cos_min_layer": 25,
+   "dist_mean": 0.1869
+  },
+  "64-128": {
+   "cos_mean": 0.9901,
+   "cos_min": 0.9725,
+   "cos_min_layer": 25,
+   "dist_mean": 0.1267
+  },
+  "128-256": {
+   "cos_mean": 0.9979,
+   "cos_min": 0.9947,
+   "cos_min_layer": 25,
+   "dist_mean": 0.0588
+  }
+ },
+ "split_half_noise": {
+  "cos_mean": 0.998,
+  "dist_mean": 0.0564
+ },
+ "split_half_noise_sink_held": {
+  "dist_mean": 0.0482
+ },
+ "first_token_share_normal": {
+  "0-1": 1.0,
+  "1-2": 0.8354,
+  "2-4": 0.7246,
+  "4-8": 0.6645,
+  "8-16": 0.6103,
+  "16-32": 0.5692,
+  "32-64": 0.5395,
+  "64-128": 0.5135,
+  "128-256": 0.4906
+ },
+ "first_token_share_held": {
+  "0-1": 1.0,
+  "1-2": 0.471,
+  "2-4": 0.471,
+  "4-8": 0.471,
+  "8-16": 0.471,
+  "16-32": 0.471,
+  "32-64": 0.471,
+  "64-128": 0.471,
+  "128-256": 0.471
+ },
+ "first_token_share_target_mean": 0.471,
+ "key_err_2bit_group0_vs_rest_normal": [
+  0.0668,
+  0.0555
+ ],
+ "key_err_2bit_group0_vs_rest_held": [
+  0.0631,
+  0.0521
+ ],
+ "ppl_512_token_windows": {
+  "normal": 26.225,
+  "sink_held": 44.073
+ },
+ "checks": {
+  "check_eager_vs_sdpa": {
+   "max_abs_logit_diff": 1.5,
+   "argmax_agree": 0.9765625
+  },
+  "check_layer0_keys_equal": true,
+  "check_held_share_max_abs_dev": 4.172325134277344e-07
+ },
+ "drift_left_when_held_pct_by_band": {
+  "0-1": 96.3,
+  "1-2": 261.9,
+  "2-4": 107.9,
+  "4-8": 101.2,
+  "8-16": 98.2,
+  "16-32": 91.9,
+  "32-64": 89.8,
+  "64-128": 84.1,
+  "128-256": 80.0
+ }
+}

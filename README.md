@@ -40,6 +40,28 @@ WikiText-2 perplexity, bf16 without quantization 18.72.
 ![perplexity](results/fig_ppl.png)
 ![gsm8k](results/fig_gsm8k.png)
 
+## Follow-up pilot - why do pre-RoPE keys drift over the first tokens?
+
+The median pre-RoPE key of a window's first tokens sits away from the median of later tokens, and the gap closes
+slowly with position. RoPE scores depend only on relative position, so the drift must come from how much context a
+token has. `key_drift.py` tests one candidate cause, the first token's share of attention (the attention sink),
+which falls from about 0.84 at the second token to about 0.49 by positions 128 to 255. It holds that share at its
+late-window average for every query and measures the drift again.
+
+- Setting - Qwen3-0.6B in bf16, 32 WikiText-2 test windows of 512 tokens, eager attention written out in the
+  script (same logits as the stock model up to bf16 rounding; 97.7% of top-1 tokens agree on a check window).
+  Drift per band = |median key of the band - median key of positions 256 to 511| / |the latter|, keys of all KV
+  heads flattened, mean over layers 1 to 27. Split-half noise floor 0.056.
+- Result - holding the share changes the drift very little: at positions 4 to 127 it keeps 84% to 101% of its size
+  (`results/key_drift_summary.json`), while perplexity on these windows goes from 26.2 to 44.1, so the change does
+  reach the model's output. The sink share is not what drives the drift in this pilot.
+- Side number - with 2-bit per-channel keys (groups of 128 tokens), the first group has a relative key error of
+  6.68% against 5.55% for later groups. This pilot does not separate the first token from the drift there.
+
+![drift](results/fig_drift.png)
+
+    python3 key_drift.py 32 && python3 plot_drift.py
+
 ## Run
 
 Needs `torch`, `transformers` (5.x), `numpy`, `pyarrow`, `matplotlib`, and Qwen3-0.6B, WikiText-2 and GSM8K in the
