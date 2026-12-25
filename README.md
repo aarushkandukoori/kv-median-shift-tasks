@@ -63,10 +63,55 @@ late-window average for every query and measures the drift again.
 
     python3 key_drift.py 32 && python3 plot_drift.py
 
+## Second follow-up - where does the shared key bias come from?
+
+A first split of the shared pre-RoPE key bias into parts: what the network gives a token with no context, what
+builds up from the tokens before it, what the norm layers add, and whether a gated-attention model has it too.
+Bias = channel median of the pre-RoPE keys (k_norm output, all KV heads flattened). Bias share = |median|^2 / mean
+|key|^2 (1 = every key is the same vector). Drift = |band median - median of positions 256 to 511| / |that median|.
+Each band also gets a same-size noise level (random late positions of the same count). Means over layers 1 to 27,
+32 WikiText-2 test windows of 512 tokens (`results/bias_split.json`, `results/gated_bias.json`). Pilot results on
+small models.
+
+- First token alone - run on its own, any of the 2048 most frequent tokens gives almost the same key (bias share
+  0.999), so this part comes from the network. It points elsewhere than the late bias (cosine 0.23). Later bands
+  lean toward it only a little (t = 0.15 at position 1, 0.04 at positions 64 to 127, where 1 would be the
+  first-token key), and only about a fifth of their drift lies along that direction.
+- Tokens before - with 4, 16 or 64 real text tokens in front, the drift matches plain windows at the same number of
+  tokens in (0.22 vs 0.23 at the first window token with 64 before). With 64 repeated `<|endoftext|>` or newline
+  tokens in front it does not shrink: the first real token after `<|endoftext|>` is about as far off as a true
+  first token (1.25 to 1.28 vs 1.29), and even positions 128 to 255 stay at 0.30 against 0.07 in plain windows. So the
+  drift follows how much real context came before, and filler tokens do not count.
+- Norm layers - with k_norm's learned scale divided out, the bias share drops from 0.72 to 0.49 and the drift stays.
+  The low-frequency rotary pairs (period longer than the 40960-token context, 23 of 64 pairs) hold 83% of the bias
+  after the scale and 40% before it, about their share of channels (36%). The scale is larger there (mean |scale|
+  2.76 vs 1.76). So the scale is what puts the bias in the low-frequency pairs.
+- Architecture alone - with random weights the first-token key has no shared part (bias share 0.002); a smaller
+  bias (0.16 late) builds up with position, spread evenly over the channels.
+- What writes it - the mean key before k_norm splits exactly into what each part wrote to the residual stream
+  (direct path, 8 windows; its direction matches the median at cosine 0.98). Attention outputs write 66% of the
+  bias and 69% of the drift, MLPs the rest, the embedding about 0. In layers 1 to 10 layer 0's attention output is
+  the largest single writer.
+- Gated attention - Qwen3.5-0.8B (4-bit MLX; 6 softmax-attention layers with an output gate, the rest linear
+  attention, 64 of 256 channels rotated) has almost no attention sink (0.05 on the first token for queries 128 to
+  255, against 0.49 in Qwen3-0.6B from `key_drift.py`) but still has a fixed first-token key (bias share 0.94), a shared bias (0.34)
+  and a drift above noise up to position 127. It differs from Qwen3-0.6B in many ways, so this is not a controlled
+  comparison; the 1B baseline and gated checkpoints of Qiu et al.
+  ([QwQZh/gated_attention](https://huggingface.co/QwQZh/gated_attention)) would be.
+
+![bias split](results/fig_bias_split.png)
+![prefix](results/fig_prefix.png)
+
+    python3 bias_split.py 32 && python3 gated_bias.py 32 && python3 plot_bias_split.py
+
+Related - rotary offset features in low-frequency pairs ([Jonasson 2025](https://arxiv.org/abs/2503.01832)); sink
+tokens as near-constant vectors held in low-frequency pairs ([Chen et al. 2026](https://arxiv.org/abs/2606.02288));
+gated attention without a sink ([Qiu et al. 2025](https://arxiv.org/abs/2505.06708)).
+
 ## Run
 
 Needs `torch`, `transformers` (5.x), `numpy`, `pyarrow`, `matplotlib`, and Qwen3-0.6B, WikiText-2 and GSM8K in the
-local Hugging Face cache. Runs on an Apple GPU, CUDA or CPU.
+local Hugging Face cache (`gated_bias.py` also needs `mlx-lm` and mlx-community/Qwen3.5-0.8B-4bit). Runs on an Apple GPU, CUDA or CPU.
 
     python3 calib.py medians && python3 calib.py fit
     python3 selftest.py [path to the released GHA repo]
